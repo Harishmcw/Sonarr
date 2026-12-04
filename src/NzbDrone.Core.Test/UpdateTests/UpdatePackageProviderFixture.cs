@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Runtime.InteropServices;
 using FluentAssertions;
 using NUnit.Framework;
 using NzbDrone.Common.EnvironmentInfo;
@@ -17,6 +18,11 @@ namespace NzbDrone.Core.Test.UpdateTests
             if (OsInfo.Os == Os.LinuxMusl || OsInfo.Os == Os.Bsd)
             {
                 throw new IgnoreException("Ignore until we have musl releases");
+            }
+
+            if (OsInfo.IsWindows && RuntimeInformation.OSArchitecture == Architecture.Arm64)
+            {
+                throw new IgnoreException("Ignore until we have Windows ARM64 releases");
             }
 
             Mocker.GetMock<IPlatformInfo>().SetupGet(c => c.Version).Returns(new Version("9.9.9"));

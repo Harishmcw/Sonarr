@@ -44,6 +44,8 @@ jobs:
             os: ubuntu-latest
           - runtime: osx-x64
             os: ubuntu-latest
+          - runtime: win-arm64
+            os: windows-latest
           - runtime: win-x64
             os: windows-latest
           - runtime: win-x86
